@@ -15,7 +15,7 @@ func DefaultPath() (string, error) {
 		return "", err
 	}
 
-	return filepath.Join(homeDir, "todos.json"), nil
+	return filepath.Join(homeDir, ".todos.json"), nil
 }
 
 func Load(filename string) (todo.TaskList, error) {
