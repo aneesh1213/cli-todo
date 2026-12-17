@@ -2,6 +2,7 @@ package todo
 
 import (
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -20,6 +21,10 @@ type TaskList struct {
 // func add to the list 
 
 func Add(list TaskList, text string) (TaskList, error){
+	text = strings.TrimSpace(text)
+	if text == "" {
+		return list, fmt.Errorf("task text cannot be empty")
+	}
 	nextId := 0;
 
 	for _, i := range list.TaskList {
@@ -50,11 +55,11 @@ func MarkDone(list TaskList, id int) (TaskList, error) {
 	for idx := range list.TaskList {
 		if list.TaskList[idx].ID == id{
 			list.TaskList[idx].Done = true
-			break
+			return list, nil
 		}
 	}
 
-	return list, nil
+	return list, fmt.Errorf("no task with id %d", id)
 }
 
 
@@ -68,7 +73,6 @@ func Remove(list TaskList, id int ) (TaskList, error ){
 
 	for i := range list.TaskList {
 		if list.TaskList[i].ID == id {
-			fmt.Printf("this id has been deleted %d", id)
 			list.TaskList = append(list.TaskList[:i], list.TaskList[i+1:]...)
 			return list, nil
 		}
