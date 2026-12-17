@@ -10,7 +10,7 @@ import (
 // ---------- helpers ----------
 
 func task(id int, text string, done bool) Task {
-	return Task{	
+	return Task{
 		ID:      id,
 		Text:    text,
 		Done:    done,
