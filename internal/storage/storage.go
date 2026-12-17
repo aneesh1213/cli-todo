@@ -43,3 +43,13 @@ func Load(filename string) (todo.TaskList, error){
 
 }
 
+// add save function naive approach
+
+func Save(filename string, todos todo.TaskList) error {
+	data, err := json.MarshalIndent(todos, "", "  ");
+	if err != nil {
+		return err
+	}
+
+	return os.WriteFile(filename, data, 0644)
+}
